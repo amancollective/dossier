@@ -1,0 +1,31 @@
+# Lets "Deploy to Render" set up Dossier in a few clicks. Your clients and reports are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: dossier
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: dossier-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DOSSIER_PASSWORD
+        generateValue: true
+      - key: DOSSIER_SECRET
+        generateValue: true
+      - key: DOSSIER_DATA_DIR
+        value: /var/data
+      - key: DOSSIER_TRUST_PROXY
+        value: "1"
+      - key: DOSSIER_PUBLIC_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DOSSIER_AI_MODEL
+        sync: false

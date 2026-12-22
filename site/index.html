@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossier: client marketing reports that write themselves</title>
+  <meta name="description" content="Dossier pulls your clients' Google Ads, Meta ads and Google Analytics numbers, builds a branded monthly report, and writes a short summary of what changed. You review every report before it goes out. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#F4F1FF">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Dossier" width="200" height="41">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/dossier#install-it">Install</a><a href="https://github.com/amancollective/dossier">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Client reports that write themselves. <em>You just check them.</em></h1>
+      <p>Month-end at an agency means exports, screenshots and slides, then the same "CTR improved, CPC held steady" paragraph for twenty clients. Dossier pulls each client's ad and analytics numbers, builds a report with your logo, and writes a summary that says what changed. You read it, add a line of your own, and send.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/dossier#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Dossier's review screen: Brightside Dental's November report, with the summary &quot;Leads rose 17% to 142, mostly from the Search - Implants campaign&quot;, a green note that every number is in the report, and the report itself with five figures and a chart of campaigns.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Pulls the numbers</b>From Google Ads, Meta ads and Google Analytics, and from CSV exports of anything else, such as LinkedIn or TikTok.</li>
+        <li><b>Writes the summary</b>Two or three plain sentences on what changed and which campaign did it. Optionally written by Claude.</li>
+        <li><b>Checks every number</b>A summary may only use numbers the report shows. If one doesn't match, Dossier tells you before you approve.</li>
+        <li><b>Waits for you</b>Nothing goes to a client until you approve it. Then send it by email, or share its private link.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Dossier</b> on your own server, with Docker or on Render.</li>
+        <li><b>Connect your accounts.</b> Google (for Ads and Analytics) and a Meta system user, once for the whole agency. Then give each client their account ids.</li>
+        <li><b>Review on the 1st.</b> Each month's reports are ready for you on the day you choose. Read, add your line, approve, send.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v dossier-data:/data \
+  -e DOSSIER_PASSWORD='choose-a-long-password' \
+  -e DOSSIER_PUBLIC_URL='https://reports.youragency.com' \
+  dossier</pre>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Dossier is made by Aman Dudeja. To get it set up for your agency, or reports for a platform it doesn't read yet, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Dossier is open source under the GNU AGPL, version 3. The demo's agency, clients and numbers are made up. Google Ads, Google Analytics and Meta are trademarks of their owners; Dossier isn't made by them or connected with them.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* The report page a client reads. The agency's colour is --brand, set per report. */
+@font-face { font-family: 'Red Hat Display'; src: url('fonts/red-hat-display.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --brand: #3B2BBF; }
+.report-page { margin: 0; background: #F6F5F9; color: #2A2840; font: 16px/1.55 'Red Hat Display', system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding: 32px 16px; }
+.report { --ink: #16142B; --body: #3D3A57; --mute: #6B6884; --line: #E6E4EE; --soft: #F4F3F8; max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px 40px; color: var(--body); font-family: 'Red Hat Display', system-ui, sans-serif; }
+.report h1 { color: var(--ink); font-size: 34px; line-height: 1.1; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+.report h2 { color: var(--ink); font-size: 17px; margin: 0 0 12px; font-weight: 700; }
+.r-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap-reverse; padding-bottom: 22px; border-bottom: 3px solid var(--brand); }
+.r-title { min-width: 0; }
+.r-sub { color: var(--mute); margin-top: 6px; font-weight: 500; }
+.r-logo { max-height: 44px; max-width: 200px; display: block; }
+.r-agency { font-weight: 800; color: var(--brand); font-size: 18px; }
+.summary { margin: 26px 0 8px; padding: 20px 22px; background: var(--soft); border-radius: 14px; border-left: 4px solid var(--brand); }
+.summary p { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
+.summary .note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.summary .note p { font-size: 16px; color: var(--body); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 22px 0; }
+.tile { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.t-label { font-size: 13px; color: var(--mute); font-weight: 600; }
+.t-value { font-size: 26px; color: var(--ink); font-weight: 700; letter-spacing: -.01em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.t-change { font-size: 13px; font-weight: 700; }
+.t-change span { font-weight: 500; color: var(--mute); }
+.t-change.good { color: #0E7A55; }
+.t-change.bad { color: #B42335; }
+.t-change.flat { color: var(--mute); }
+.sec { margin: 26px 0; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .bar { fill: var(--brand); }
+.chart .c-name { font: 500 13px 'Red Hat Display', system-ui, sans-serif; fill: var(--body); }
+.chart .c-val { font: 700 13px 'Red Hat Display', system-ui, sans-serif; fill: var(--ink); }
+.camps { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.camps th { text-align: right; color: var(--mute); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.camps td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+.camps th:first-child, .camps td:first-child { text-align: left; color: var(--ink); }
+.r-foot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+@media (max-width: 640px) { .report { padding: 24px 18px; } .camps { font-size: 13px; } .camps th, .camps td { padding: 7px 5px; } }
+@media print { .report-page { background: #fff; padding: 0; } .report { border: 0; padding: 0; } }
